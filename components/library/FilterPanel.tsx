@@ -1,9 +1,16 @@
 "use client";
 import type { Difficulty, Kind } from "@/lib/types";
+export type SortKey = "number" | "date-desc" | "date-asc";
+export const sortLabels: Record<SortKey, string> = {
+  number: "問題番号順",
+  "date-desc": "日付が新しい順",
+  "date-asc": "日付が古い順",
+};
 export interface Filters {
   difficulty: "すべて" | Difficulty;
   tags: string[];
   kind: "すべて" | Kind;
+  sort: SortKey;
 }
 const row = "block w-full rounded-chip px-3 py-1.5 text-left text-[13px] transition-colors";
 function Item({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -17,6 +24,10 @@ export function FilterPanel({ variant, tags, filters, onChange }: {
     const diffs: ("すべて" | Difficulty)[] = ["すべて", "Easy", "Medium", "Hard"];
     return (
       <aside className="w-[196px] shrink-0 border-r border-line px-3 py-5">
+        <div className={heading}>並び替え</div>
+        {(Object.keys(sortLabels) as SortKey[]).map((s) => (
+          <Item key={s} active={filters.sort === s} onClick={() => onChange({ ...filters, sort: s })}>{sortLabels[s]}</Item>
+        ))}
         <div className={heading}>難易度</div>
         {diffs.map((d) => (
           <Item key={d} active={filters.difficulty === d} onClick={() => onChange({ ...filters, difficulty: d })}>{d === "すべて" ? "すべて" : d}</Item>

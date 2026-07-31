@@ -8,7 +8,7 @@ import { ConceptCard } from "./ConceptCard";
 import { ConceptCommandPalette } from "@/components/search/ConceptCommandPalette";
 
 export function ConceptLibraryView({ concepts }: { concepts: Concept[] }) {
-  const [filters, setFilters] = useState<Filters>({ difficulty: "すべて", tags: [], kind: "すべて" });
+  const [filters, setFilters] = useState<Filters>({ difficulty: "すべて", tags: [], kind: "すべて", sort: "number" });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const filtered = concepts.filter((c) => filters.kind === "すべて" || c.kind === filters.kind);
   return (
