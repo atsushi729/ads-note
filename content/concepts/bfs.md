@@ -3,7 +3,7 @@ id: bfs
 name: BFS
 nameJa: 幅優先探索
 kind: アルゴ
-problemNumbers: [200]
+problemNumbers: [199, 200]
 complexity:
   - { op: 探索（グラフ）, avg: O(V + E), worst: O(V + E) }
   - { op: 探索（グリッド）, avg: O(m \times n), worst: O(m \times n) }
