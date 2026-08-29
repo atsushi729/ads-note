@@ -25,3 +25,8 @@
 .prose-notes pre code { background: transparent; padding: 0; color: var(--fg-2); font-size: inherit; }
 /* shiki はテーマ背景色をインラインで出すため、トークンの背景に上書きして統一する */
 .prose-notes pre.shiki { background-color: var(--code-bg) !important; }
+.prose-notes a {
+  color: var(--accent-deep); text-decoration: underline;
+  text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--accent-deep) 45%, transparent);
+}
+.prose-notes a:hover { text-decoration-color: var(--accent-deep); }

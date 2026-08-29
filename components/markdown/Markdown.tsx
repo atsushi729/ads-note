@@ -45,6 +45,9 @@ export function Markdown({ children }: { children: string }) {
             }
             return <pre {...props}>{children}</pre>;
           },
+          a({ node: _node, children, ...props }) {
+            return <a target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
+          },
           code({ node: _node, className, children, ...props }) {
             const isBlock = /language-/.test(className ?? "");
             if (isBlock) return <code className={className} {...props}>{children}</code>;

@@ -23,6 +23,12 @@ describe("Markdown", () => {
     expect(await screen.findByText("foo")).toBeInTheDocument();
     expect(container.querySelector("pre code")).toBeTruthy();
   });
+  it("opens links in a new tab", async () => {
+    render(<Markdown>{"[deque](https://docs.python.org/3/library/collections.html)"}</Markdown>);
+    const link = await screen.findByRole("link", { name: "deque" });
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
   it("renders GFM tables with design-system classes", async () => {
     render(<Markdown>{"| a | b |\n| --- | --- |\n| 1 | 2 |"}</Markdown>);
     const table = await screen.findByRole("table");
