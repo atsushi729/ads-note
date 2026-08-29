@@ -23,3 +23,5 @@
   font-size: 13px; line-height: 1.6;
 }
 .prose-notes pre code { background: transparent; padding: 0; color: var(--fg-2); font-size: inherit; }
+/* shiki はテーマ背景色をインラインで出すため、トークンの背景に上書きして統一する */
+.prose-notes pre.shiki { background-color: var(--code-bg) !important; }
